@@ -9,7 +9,7 @@ import { useItemsStore } from "@/stores/items";
 type ToolbarAction = {
   label: string;
   icon: string;
-  severity: "danger" | "secondary" | undefined;
+  severity: "danger" | "contrast" | undefined;
   isDisabled: boolean;
   run: () => void;
 };
@@ -41,7 +41,7 @@ export const useForm = (panel: Panel) => {
     },
     {
       ...PANEL_ACTIONS.clear,
-      severity: "secondary",
+      severity: "contrast",
       isDisabled: isBusy.value || itemsStore.items[panel].length === 0,
       run: () => void itemsStore.clear(panel),
     },

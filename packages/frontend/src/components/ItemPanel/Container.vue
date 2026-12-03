@@ -22,12 +22,12 @@ const form = useForm(panel);
 
 <template>
   <div
-    class="h-full flex flex-col bg-surface-800 rounded-md border border-surface-700 overflow-hidden"
+    class="h-full flex flex-col bg-surface-raised rounded border border-line-subtle overflow-hidden"
   >
     <div
-      class="flex items-center justify-between gap-2 px-3 py-2 border-b border-surface-700"
+      class="flex items-center justify-between gap-2 px-3 py-2 border-b border-line-subtle"
     >
-      <span class="font-semibold text-surface-0">{{ form.title }}</span>
+      <span class="font-bold text-fg-strong">{{ form.title }}</span>
       <div class="flex gap-2">
         <Button
           v-for="action in form.toolbar.value"
@@ -58,7 +58,7 @@ const form = useForm(panel);
         striped-rows
         scrollable
         scroll-height="flex"
-        class="h-full text-sm"
+        class="h-full text-caption [&_th]:border-t-0!"
         :loading="form.isBusy.value"
         @row-contextmenu="form.openMenu"
       >
@@ -66,12 +66,14 @@ const form = useForm(panel);
         <Column field="id" header="ID" sortable header-class="w-16" />
         <Column header="Length" header-class="w-24">
           <template #body="{ data }">
-            <span class="font-mono text-xs">{{ formatLength(data) }}</span>
+            <span class="font-mono text-caption">{{ formatLength(data) }}</span>
           </template>
         </Column>
         <Column header="Data">
           <template #body="{ data }">
-            <div class="font-mono text-xs text-surface-300 truncate max-w-48">
+            <div
+              class="font-mono text-caption text-fg-default truncate max-w-48"
+            >
               {{ getPreview(data) }}
             </div>
           </template>
@@ -83,7 +85,7 @@ const form = useForm(panel);
         </Column>
         <Column header="Time" header-class="w-32">
           <template #body="{ data }">
-            <span class="text-xs text-surface-400">
+            <span class="text-caption text-fg-subtle">
               {{ formatTime(data) }}
             </span>
           </template>
@@ -91,6 +93,10 @@ const form = useForm(panel);
       </DataTable>
     </div>
 
-    <ContextMenu ref="menu" :model="form.menuItems.value" class="text-sm" />
+    <ContextMenu
+      ref="menu"
+      :model="form.menuItems.value"
+      class="text-caption"
+    />
   </div>
 </template>

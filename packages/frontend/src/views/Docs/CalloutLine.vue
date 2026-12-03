@@ -6,7 +6,7 @@ const { icon } = defineProps<{ icon: string }>();
 
 <template>
   <p>
-    <i :class="[icon, 'mr-2 text-blue-400']" />
+    <i :class="[icon, 'mr-2 text-fg-info']" />
     <slot />
   </p>
 </template>

@@ -39,22 +39,22 @@ const CARD_PT = {
 const LEGEND_KINDS = ["added", "deleted", "modified"] as const;
 
 const LINK_CLASS =
-  "flex items-center gap-1 text-sm text-primary-400 transition-colors hover:text-primary-300";
+  "flex items-center gap-1 text-caption text-fg-primary transition-colors hover:text-fg-primary";
 </script>
 
 <template>
   <div class="h-full flex gap-1">
-    <Card class="h-full w-[200px]" :pt="CARD_PT">
+    <Card class="h-full w-50" :pt="CARD_PT">
       <template #content>
         <nav class="h-full overflow-auto p-4 space-y-1">
           <div
             v-for="section in SECTIONS"
             :key="section.id"
-            class="cursor-pointer py-2 px-3 rounded text-sm transition-colors"
+            class="cursor-pointer py-2 px-3 rounded text-caption transition-colors"
             :class="
               form.activeSection.value === section.id
-                ? 'bg-surface-700 text-surface-0 font-medium'
-                : 'text-surface-300 hover:bg-surface-800 hover:text-surface-0'
+                ? 'bg-surface-selected text-fg-strong font-medium'
+                : 'text-fg-default hover:bg-surface-hover hover:text-fg-strong'
             "
             @click="form.scrollToSection(section.id)"
           >
@@ -71,7 +71,7 @@ const LINK_CLASS =
           class="h-full overflow-auto p-4"
           @scroll="form.trackActiveSection"
         >
-          <div class="max-w-3xl space-y-12 pb-[36rem]">
+          <div class="max-w-3xl space-y-12 pb-144">
             <DocsSection id="what-is-compare" class="space-y-4">
               <p v-for="paragraph in INTRODUCTION" :key="paragraph">
                 {{ paragraph }}
@@ -100,13 +100,13 @@ const LINK_CLASS =
               <p class="mb-6">There are several ways to add data to Compare:</p>
               <div class="space-y-6">
                 <div v-for="method in INPUT_METHODS" :key="method.title">
-                  <h3 class="mb-3 text-lg font-semibold text-surface-0">
+                  <h3 class="mb-3 text-heading font-bold text-fg-strong">
                     {{ method.title }}
                   </h3>
                   <p>{{ method.text }}</p>
                 </div>
                 <div>
-                  <h3 class="mb-3 text-lg font-semibold text-surface-0">
+                  <h3 class="mb-3 text-heading font-bold text-fg-strong">
                     {{ HISTORY_INPUT.title }}
                   </h3>
                   <p class="mb-3">Right-click any request in HTTP History:</p>
@@ -129,7 +129,7 @@ const LINK_CLASS =
                   :title-class="type.titleClass"
                 >
                   <p class="mb-3">{{ type.text }}</p>
-                  <p class="text-sm">
+                  <p class="text-caption">
                     <strong>Use when:</strong> {{ type.useWhen }}
                   </p>
                 </InfoCard>
@@ -149,7 +149,7 @@ const LINK_CLASS =
                   <span
                     v-for="kind in LEGEND_KINDS"
                     :key="kind"
-                    class="ml-2 rounded-sm px-2 py-0.5"
+                    class="ml-2 rounded px-2 py-0.5"
                     :class="CHANGE_DETAILS[kind].chipClass"
                     >{{ CHANGE_DETAILS[kind].label }}</span
                   >
@@ -172,12 +172,12 @@ const LINK_CLASS =
                 <div
                   v-for="guide in PANEL_ACTION_GUIDES"
                   :key="guide.title"
-                  class="border-l-4 border-blue-500 pl-4"
+                  class="border-l-4 border-line-info pl-4"
                 >
-                  <h4 class="mb-1 font-semibold text-surface-0">
+                  <h4 class="mb-1 font-bold text-fg-strong">
                     {{ guide.title }}
                   </h4>
-                  <p class="text-sm">{{ guide.text }}</p>
+                  <p class="text-caption">{{ guide.text }}</p>
                 </div>
               </div>
               <Callout>
@@ -206,26 +206,26 @@ const LINK_CLASS =
 
             <DocsSection id="about">
               <p class="mb-6">{{ ABOUT_TEXT }}</p>
-              <div class="rounded border border-surface-700 p-4">
+              <div class="rounded border border-line-subtle p-4">
                 <div class="mb-4">
-                  <h3 class="text-xl font-bold text-surface-0">
+                  <h3 class="text-title font-bold text-fg-strong">
                     {{ PLUGIN_NAME }}
                   </h3>
-                  <p class="text-sm text-surface-400">
+                  <p class="text-caption text-fg-subtle">
                     Version {{ form.version }}
                   </p>
                 </div>
                 <div
-                  class="flex flex-col items-start justify-between gap-4 border-t border-surface-700 pt-4 sm:flex-row sm:items-center"
+                  class="flex flex-col items-start justify-between gap-4 border-t border-line-subtle pt-4 sm:flex-row sm:items-center"
                 >
-                  <div class="text-sm">
+                  <div class="text-caption">
                     <span class="font-medium">Made with</span>
-                    <i class="fas fa-heart mx-1 text-red-500" />
+                    <i class="fas fa-heart mx-1 text-fg-danger" />
                     <span class="font-medium">by</span>
                     <a
                       :href="AUTHOR.url"
                       target="_blank"
-                      class="ml-1 font-medium text-primary-400 transition-colors hover:text-primary-300"
+                      class="ml-1 font-medium text-fg-primary transition-colors hover:text-fg-primary"
                     >
                       {{ AUTHOR.name }}
                     </a>

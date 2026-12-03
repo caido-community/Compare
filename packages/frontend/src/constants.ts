@@ -69,27 +69,27 @@ export const DIFF_MODE_DETAILS: Record<DiffMode, ModeDetails> = {
 export const CHANGE_DETAILS: Record<RowKind, ChangeDetails> = {
   added: {
     label: "Added",
-    chipClass: "bg-green-700/60 text-green-100",
-    rowClass: "bg-green-900/40",
+    chipClass: "bg-fill-success text-fg-on-success",
+    rowClass: "bg-surface-success",
   },
   deleted: {
     label: "Deleted",
-    chipClass: "bg-red-700/60 text-red-100",
-    rowClass: "bg-red-900/40",
+    chipClass: "bg-fill-danger text-fg-on-danger",
+    rowClass: "bg-surface-danger",
   },
   modified: {
     label: "Modified",
-    chipClass: "bg-orange-700/60 text-orange-100",
-    rowClass: "bg-orange-900/30",
+    chipClass: "bg-fill-warn text-fg-on-warn",
+    rowClass: "bg-surface-warn",
   },
   unchanged: {
     label: "Unchanged",
-    chipClass: "bg-surface-600 text-surface-100",
+    chipClass: "bg-fill-neutral text-fg-on-neutral",
     rowClass: "",
   },
 };
 
-export const FILLER_ROW_CLASS = "bg-surface-800/60";
+export const FILLER_ROW_CLASS = "bg-surface-raised";
 
 export const DIFF_OPTION_LABELS: Record<keyof DiffOptions, string> = {
   ignoreWhitespace: "Ignore whitespace",

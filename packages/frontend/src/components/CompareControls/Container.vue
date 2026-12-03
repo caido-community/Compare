@@ -31,18 +31,19 @@ const emit = defineEmits<{ compare: [mode: DiffMode]; cancel: [] }>();
       :key="mode"
       :label="DIFF_MODE_DETAILS[mode].buttonLabel"
       :icon="DIFF_MODE_DETAILS[mode].icon"
-      :severity="mode === PRIMARY_DIFF_MODE ? undefined : 'secondary'"
+      :severity="mode === PRIMARY_DIFF_MODE ? undefined : 'contrast'"
+      :outlined="mode !== PRIMARY_DIFF_MODE"
       :disabled="!canCompare"
       class="min-w-32"
       @click="emit('compare', mode)"
     />
-    <div v-if="isComparing" class="flex items-center gap-2 text-sm">
+    <div v-if="isComparing" class="flex items-center gap-2 text-caption">
       <i class="fas fa-circle-notch fa-spin" />
       <span>Comparing</span>
       <Button
         label="Cancel"
         size="small"
-        severity="secondary"
+        severity="contrast"
         outlined
         @click="emit('cancel')"
       />
