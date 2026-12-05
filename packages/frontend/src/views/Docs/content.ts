@@ -78,21 +78,21 @@ export const HISTORY_INPUT: Guide = {
 export const COMPARISON_TYPES: ComparisonType[] = [
   {
     title: "Word-Level Comparison",
-    titleClass: "text-green-400",
+    titleClass: "text-fg-success",
     text: "Best for HTTP requests, responses, and other text. Highlights the words that changed inside each changed line.",
     useWhen:
       "Comparing API responses, HTML content, configuration files, or any structured text.",
   },
   {
     title: "Byte-Level Comparison",
-    titleClass: "text-blue-400",
+    titleClass: "text-fg-info",
     text: "Compares character by character and highlights every byte that changed.",
     useWhen:
       "Comparing encoded content, binary-like data, or when you need exact character differences.",
   },
   {
     title: "Line-Level Comparison",
-    titleClass: "text-amber-400",
+    titleClass: "text-fg-warn",
     text: "Compares text line by line. Ideal for config files, scripts, and HTTP bodies where changes are often whole lines.",
     useWhen: "Comparing multi-line content where each line is a logical unit.",
   },

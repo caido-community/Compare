@@ -9,7 +9,7 @@ const checked = defineModel<boolean>({ required: true });
 </script>
 
 <template>
-  <label class="flex items-center gap-2 text-sm">
+  <label class="flex items-center gap-2 text-caption">
     <Checkbox v-model="checked" binary />
     {{ label }}
   </label>
